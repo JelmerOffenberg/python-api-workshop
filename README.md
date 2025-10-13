@@ -138,7 +138,7 @@ A SQLite database is generally just a file, this makes it super easy to work wit
 #### Step-by-Step Instructions:
 
 1. **Configure SQLite with SQLModel**
-    - I've created a `database.py` file that provides some boilerplate code to get you started. This file will contain the code to interact with the database.
+    - To start using a SQLite database, you can use SQLModel, use the documentation to create a SQLite database connection in a new file called `database.py`.
     - Try to run your file and see if the database file is created in your directory. You can check this by running `ls` in your terminal or check the file tree.
     - What are the benefits of using an ORM like SQLModel for database interactions?
     - What are the potential drawbacks of using an ORM like SQLModel for database interactions?
@@ -150,6 +150,7 @@ A SQLite database is generally just a file, this makes it super easy to work wit
 
 2. **Save Uploaded Data to the Database**
     - Update the `/upload` POST endpoint to store each data entry in the SQLite database.
+    - Make sure to create a database connection that your endpoint can use. There are plenty of examples in the SQLModel documentation.
     - Return the newly saved data entry with a unique identifier.
 
 3. **Query Data from the Database**

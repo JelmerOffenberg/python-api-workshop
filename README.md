@@ -31,7 +31,7 @@ By the end of this training, you'll have created your own basic API using FastAP
 
 ---
 
-### Exercise 1: Setting a basic API
+### Exercise 1 (30 min): Setting a basic API
 **Objective:** Set up your first FastAPI app and get it running. Familiarise yourself with the concepts.
    
 ### Step-by-Step Instructions:
@@ -44,7 +44,7 @@ By the end of this training, you'll have created your own basic API using FastAP
    - Go to file > open folder and search for the folder in your home directory that's called `python-api-workshop`.
    - Go to your terminal and type `make install` this will set up the environment for you using UV (a modern Python package manager).
    - If everything runs without any errors you can proceed. Otherwise, ask for help.
-   - Create a `main.py` file, which will serve as the entry point for your API. Here you will put most of your code for today!
+   - Open the `main.py` file in your editor, which will serve as the entry point for your API. Here you will put most of your code for today!
 
 2. **Creating a traditional "Hello world" Endpoint**
     - In `main.py`, create a basic FastAPI app and define an endpoint at `/` that returns a JSON response with the message `"Hello world!"`. Remember, endpoints are just Python functions with a decorator in FastAPI, you can check the FastAPI documentation for examples on how to do this.
@@ -66,13 +66,13 @@ If you have no inspiration for what kind of data to submit, take store inventory
 
 ### Step-by-Step Instructions:
 
-1. **Create a `/data` endpoint where you can submit your data to.**
+1. **Create a POST `/data` endpoint where you can submit your data to.**
     - Decide on what your data will look like. Write this down in plain English so that you can use this as a reference for yourself. What data type would you like the user to use?
     - What type of endpoint should this be? (GET, POST, PUT, DELETE)
     - How will you store the data in your application once it's submitted?
     - Create the endpoint that accepts your input and returns a message with data that was received.
 
-2. **Create a `/data` endpoint that retrieves all data that was submitted.**
+2. **Create a GET `/data` endpoint that retrieves all data that was submitted.**
     - What type of endpoint should this be? (GET, POST, PUT, DELETE)
     - Create the endpoint that allows the user to retrieve data using your API.
     - Test this endpoint by calling it and observe what happens. Do you need to make any changes? Is it working fine?
@@ -129,6 +129,10 @@ In the previous exercise, you structured input data manually. Now, we'll formali
 
 ---
 
+> **Checkpoint:** If you've reached here within 2.5 hours, you're making excellent progress. Consider exploring advanced exercises in `ADVANCED.md` after completing the core material.
+
+---
+
 ### Exercise 5: Connecting to a database with SQLite and SQLModel
 **Note**: this exercise is a bit more complicated, but we'll go through it step by step. In this exercise, we will introduce a few new concepts. We'll connect our API to a database using SQLModel (a Python library). This might sound complex, but it's actually quite simple. SQLIte is a simple database that is often used for small applications and prototyping. SQLModel is a library that makes it easy to interact with databases in Python.
 
@@ -148,16 +152,27 @@ A SQLite database is generally just a file, this makes it super easy to work wit
     - SQLModel is created in such a way that is functions as a Pydantic model, so you can use the same model for both your API and your database! This is a very powerful concept since it allows you to use the same model for both your API and your database.
     - Test the model by creating an instance of it and printing it. Does it work as expected?
 
-2. **Save Uploaded Data to the Database**
-    - Update the `/upload` POST endpoint to store each data entry in the SQLite database.
+> **Common SQLModel issues to check:**
+> - Tables must be created using `create_all()` before inserting data
+> - Database sessions need proper lifecycle management (use context managers or explicit close)
+> - Review the SQLModel documentation for engine and session patterns
+
+3. **Save Submitted Data to the Database**
+    - Update the `/data` POST endpoint to store each data entry in the SQLite database.
     - Make sure to create a database connection that your endpoint can use. There are plenty of examples in the SQLModel documentation.
     - Return the newly saved data entry with a unique identifier.
 
-3. **Query Data from the Database**
+4. **Query Data from the Database**
     - Update the `/data` endpoint to retrieve data from the SQLite database instead of an in-memory list.
     - Add sorting, filtering, and pagination to the `/data` endpoint so users can retrieve data by `category`, `timestamp`, and sorted by `value`.
 
-4. **Optimize Querying with Indexes**
+5. **Create a Prediction Endpoint**
+    - Create a `/predict` POST endpoint that accepts a data record and returns a prediction based on simple rules.
+    - For example, return `{"risk_level": "high"}` if the value is greater than 100 and the location is in ["New York", "London"], otherwise return `{"risk_level": "low"}`.
+    - This demonstrates how machine learning models are typically served via API endpoints. In a real application, the simple threshold logic would be replaced by actual trained model inference (like scikit-learn models).
+    - Test your prediction endpoint with different data records to verify the logic works correctly.
+
+6. **Optimize Querying with Indexes**
     - Add an index to the `identifier` column of your SQLModel model for faster querying.
     - Test the querying speed before and after indexing with larger data samples, if possible.
 
@@ -187,18 +202,8 @@ A SQLite database is generally just a file, this makes it super easy to work wit
 
 ---
 
-### Exercise 7 (OPTIONAL): Extra exercises, cherry pick one or more
-**Objective:** Secure your API by implementing a simple API key authentication system. This will allow you to restrict access to your API to only those who have a valid API key.
-**Objective:** Implement a cache expiration mechanism to ensure that the cache does not hold outdated or stale data indefinitely.
+## Advanced Exercises
 
-#### Step-by-Step Instructions:
+Congratulations on completing the core exercises! If you've finished early and want to explore more advanced topics, please refer to the [ADVANCED.md](ADVANCED.md) file for additional challenges.
 
-1. **Create an authentication system**
-    - Implement a simple API key authentication system in your FastAPI application.
-    - Modify your application to check for the presence of an API key in incoming requests.
-    - If the API key is missing or incorrect, return a 401 Unauthorized response.
-    - If the API key is valid, allow the request to proceed as normal.
-
-2. **Implement Cache Expiration**
-   - Introduce a mechanism to ensure the cache does not hold outdated or stale data indefinitely. This could be a timestamp associated with each cached entry.
-   - If the cached data is older than a certain duration (e.g., 5 minutes), remove it from the cache and fetch fresh data from the database.
+The advanced exercises cover topics such as integrating real machine learning models, implementing authentication, and containerizing your API. These exercises are designed to extend your skills and introduce practical patterns used in production APIs.

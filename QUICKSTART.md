@@ -17,16 +17,11 @@
    ```
    This will:
    - Create a virtual environment in `.venv`
-   - Install all required packages (FastAPI, Uvicorn, Pydantic, SQLAlchemy, SQLModel)
+   - Install all required packages (FastAPI, Uvicorn, Pydantic, SQLAlchemy, SQLModel, scikit-learn)
    - Lock dependencies in `uv.lock`
 
-3. **Create your main file**
-   ```bash
-   touch main.py
-   ```
-
-4. **Start coding!**
-   Open `main.py` and follow the exercises in `README.md`
+3. **Start coding!**
+   The `main.py` file is ready in the repository - open it and follow the exercises in `README.md`
 
 ## Running Your API
 

@@ -1,7 +1,7 @@
-.PHONY:
-
+.PHONY: install run sync
 install:
-	pip install -r requirements.txt
-
+	uv sync
+sync:
+	uv sync
 run:
-	/home/${USER}/.local/bin/uvicorn main:app --reload --port 8080
+	uv run uvicorn main:app --reload --port 8080

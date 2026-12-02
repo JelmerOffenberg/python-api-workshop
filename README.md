@@ -11,9 +11,9 @@ The workshop is structured around a series of exercises that will guide you thro
 2. **Submit and retrieve data** to handle uploading data entries and querying them.
 3. **Validate input data** using Pydantic to ensure data quality and consistency.
 4. **Further data validation** extending your Pydantic models by adding constraints and validators.
-5. **Connecting to a Database** using SQLite and SQLAlchemy ORM to manage datasets and processed data.
+5. **Connecting to a Database** using SQLite and SQLModel (an ORM built on SQLAlchemy) to manage datasets and processed data.
 6. **Speed up your API with a cache** to avoid unnecessary database queries and improve performance.
-7. **Secure your API (optional)** extra exercises to implement an API key authentication system and cache expiration mechanism.
+7. **Advanced exercises (optional)** in [ADVANCED.md](ADVANCED.md): serve a real ML model, add API key authentication, and containerize your API with Docker.
 
 ---
 
@@ -50,11 +50,11 @@ You can find FastAPI’s official documentation here: [FastAPI Documentation](ht
 
 ---
 ## Exercises: Building a Data Analytics API
-By the end of this training, you'll have created your own basic API using FastAPI, implemented CRUD (Create, Read, Update, Delete) functionality, validated inputs, and connected it to a SQLite database. We’ll work step-by-step, so follow along at your own pace!
+By the end of this training, you'll have created your own basic API using FastAPI, implemented endpoints to create and read data, validated inputs, and connected it to a SQLite database. We’ll work step-by-step, so follow along at your own pace!
 
 ---
 
-### Exercise 1 (30 min): Setting a basic API
+### Exercise 1 (30 min): Setting up a basic API
 **Objective:** Set up your first FastAPI app and get it running. Familiarise yourself with the concepts.
    
 ### Step-by-Step Instructions:
@@ -138,12 +138,13 @@ In the previous exercise, you structured input data manually. Now, we'll formali
 ### Step-by-Step Instructions:
 
 1. **Add Constraints to Pydantic Models**
-    - Add constraints to your Pydantic model fields to enforce data integrity. For example, ensure that `identifier` is a positive number, and `description` is not empty. For this you can use the pydantic `field_validator`, this will introduce some new concepts. Use the documentation as reference, we'll discuss this exercise together.
+    - Add constraints to your Pydantic model fields to enforce data integrity. For example, ensure that `identifier` is a positive number, and `description` is not empty. For this you can use Pydantic's `Field` with constraints (such as `gt` or `min_length`). Use the documentation as reference, we'll discuss this exercise together.
     - Test the API by submitting data that violates these constraints and observe how the API handles the validation errors.
         - What happens when you submit data that violates the constraints?
         - What status code is returned?
         - Is this behavior desirable for your API?
 2. **Add Validators to Pydantic Models**
+    - Constraints can't express every rule. For custom checks, Pydantic offers `field_validator`, which introduces some new concepts.
     - Add a validator that checks if the `location` field is a valid location (e.g., a known city or country). You can use a simple list of valid locations for this exercise.
     - Test the API by submitting data with invalid locations and observe how the API handles the validation errors.
         - What happens when you submit data with an invalid location?
@@ -157,9 +158,9 @@ In the previous exercise, you structured input data manually. Now, we'll formali
 ---
 
 ### Exercise 5: Connecting to a database with SQLite and SQLModel
-**Note**: this exercise is a bit more complicated, but we'll go through it step by step. In this exercise, we will introduce a few new concepts. We'll connect our API to a database using SQLModel (a Python library). This might sound complex, but it's actually quite simple. SQLIte is a simple database that is often used for small applications and prototyping. SQLModel is a library that makes it easy to interact with databases in Python.
+**Note**: this exercise is a bit more complicated, but we'll go through it step by step. In this exercise, we will introduce a few new concepts. We'll connect our API to a database using SQLModel (a Python library). This might sound complex, but it's actually quite simple. SQLite is a simple database that is often used for small applications and prototyping. SQLModel is a library that makes it easy to interact with databases in Python.
 
-A SQLite database is generally just a file, this makes it super easy to work with. You can just create a file and start using it as a database. SQLAlchemy will take care of the rest.
+A SQLite database is generally just a file, this makes it super easy to work with. You can just create a file and start using it as a database. SQLModel will take care of the rest.
 **Objective:** Set up a SQLite database to store data, making the data persistent and enabling more complex querying and analysis.
 
 #### Step-by-Step Instructions:
@@ -172,7 +173,8 @@ A SQLite database is generally just a file, this makes it super easy to work wit
 
 2. **Create a SQLModel Model for your Data**
     - Just as with FastAPI and Pydantic, you can use SQLModel to define data models. Create a SQLModel model in the `database.py` file for your data that *replaces* the Pydantic model you've defined earlier. The data model is the object that is stored in the database.
-    - SQLModel is created in such a way that is functions as a Pydantic model, so you can use the same model for both your API and your database! This is a very powerful concept since it allows you to use the same model for both your API and your database.
+    - SQLModel is created in such a way that it functions as a Pydantic model, so you can use the same model for both your API and your database! This is a very powerful concept since it allows you to use the same model for both your API and your database.
+    - Make `identifier` the primary key and let the database generate it, instead of having the client send it. Why shouldn't the client choose the identifier? What could go wrong if two clients send the same one?
     - Test the model by creating an instance of it and printing it. Does it work as expected?
 
 > **Common SQLModel issues to check:**
@@ -187,7 +189,7 @@ A SQLite database is generally just a file, this makes it super easy to work wit
 
 4. **Query Data from the Database**
     - Update the `/data` endpoint to retrieve data from the SQLite database instead of an in-memory list.
-    - Add sorting, filtering, and pagination to the `/data` endpoint so users can retrieve data by `category`, `timestamp`, and sorted by `value`.
+    - Add sorting, filtering, and pagination to the `/data` endpoint so users can retrieve data by `location`, `timestamp`, and sorted by `value`.
 
 5. **Create a Prediction Endpoint**
     - Create a `/predict` POST endpoint that accepts a data record and returns a prediction based on simple rules.
@@ -196,7 +198,8 @@ A SQLite database is generally just a file, this makes it super easy to work wit
     - Test your prediction endpoint with different data records to verify the logic works correctly.
 
 6. **Optimize Querying with Indexes**
-    - Add an index to the `identifier` column of your SQLModel model for faster querying.
+    - Add an index to a column you filter on, such as `location` or `timestamp`, for faster querying.
+    - Why don't you need to add an index to `identifier`? (Hint: look up what databases do with primary keys.)
     - Test the querying speed before and after indexing with larger data samples, if possible.
 
 ---
@@ -207,19 +210,24 @@ A SQLite database is generally just a file, this makes it super easy to work wit
 #### Step-by-Step Instructions:
 
 1. **Add an In-Memory Cache**
-    - Create a global dictionary or list in your project to act as the cache. You can choose whichever want. This cache will store query results temporarily for faster subsequent retrieval.
+    - Create a global dictionary in your project to act as the cache. This cache will store query results temporarily for faster subsequent retrieval.
+    - Think about the cache key: your `/data` endpoint supports filtering, sorting and pagination. What happens if two requests with different filters share the same cache entry?
 
 2. **Modify the `/data` Endpoint**
     - Before querying the database, check if the requested data exists in the cache.
     - If the data is found in the cache, return it immediately.
     - If the data is not in the cache, query the database, store the result in the cache, and then return it to the user.
 
-3. **Test the Cache**
+3. **Keep the Cache Up to Date**
+    - Submit new data with `POST /data`, then request `GET /data` again. Do you see the new record? Why (not)?
+    - Update your POST endpoint so that the cache no longer returns outdated results after new data is submitted.
+
+4. **Test the Cache**
     - Test your implementation by:
         - Making repeated requests for the same data and observing the response times.
         - You can add logging or print statements to your code to verify when data is retrieved from the cache versus the database.
 
-4. **Additional Task: Reflection**
+5. **Additional Task: Reflection**
     - Why do you think caching improves performance? Is this always useful? When might caching be less effective?
     - What challenges might arise when using a cache, and how can they be addressed?
 

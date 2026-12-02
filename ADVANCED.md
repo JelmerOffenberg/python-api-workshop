@@ -15,7 +15,7 @@ In the core exercises, you created a `/predict` endpoint with simple if-else log
 
 1. **Review the Training Script**
    - Open the `train_model.py` file in your repository. This script generates synthetic data, trains a simple Decision Tree classifier, and saves it as a pickle file.
-   - Run the script to generate the `model.pkl` file: `uv run python train_model.py`
+   - A trained `model.pkl` is already included in the repository. Run the script to recreate it yourself: `uv run python train_model.py`
    - Examine the script to understand what features the model expects and what it predicts.
 
 2. **Load the Model in Your API**
@@ -89,7 +89,7 @@ Docker containers are lightweight, standalone packages that include everything n
    - Start with a Python base image: `FROM python:3.12-slim`
    - Set the working directory inside the container: `WORKDIR /app`
    - Copy your project files into the container
-   - Install dependencies (you'll need to install `uv` first, or use pip with a requirements.txt)
+   - Install dependencies. Either install `uv` in the image and run `uv sync`, or export a requirements file with `uv export --format requirements-txt > requirements.txt` and install it with pip.
    - Expose port 8080
    - Set the command to run your API with uvicorn
 

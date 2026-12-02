@@ -29,7 +29,7 @@ Things you can type in the chat:
 
 | Command | What it does |
 |---------|--------------|
-| `hint` | Get a slightly bigger hint. |
+| `hint` | Get a slightly bigger hint, after you've tried the previous one. |
 | `quiz me [topic]` | Test your understanding of a topic or the current exercise. |
 | `explain <concept>` | Get a short explanation of a concept. |
 | `review my code` | Get feedback in the form of questions. |

@@ -22,6 +22,27 @@ For this workshop, each of you will work on a dedicated Google Cloud environment
 
 ---
 
+## Working with your AI tutor
+This repository configures AI assistants (Gemini Code Assist in Cloud Shell and GitHub Copilot in VS Code) to work as a **tutor** rather than a code generator. The instructions are in [`AGENTS.md`](AGENTS.md), and [`GEMINI.md`](GEMINI.md) loads them for Gemini. The AI will give you hints, ask questions, and quiz you, but it won't write the exercise solutions for you. You learn far more by building it yourself.
+
+Things you can type in the chat:
+
+| Command | What it does |
+|---------|--------------|
+| `hint` | Get a slightly bigger hint. |
+| `quiz me [topic]` | Test your understanding of a topic or the current exercise. |
+| `explain <concept>` | Get a short explanation of a concept. |
+| `review my code` | Get feedback in the form of questions. |
+| `I'm stuck` | Work through the problem together. |
+
+The AI will also quiz you after you finish a step, and it may offer a quick quiz when a concept seems unclear. For setup problems (`uv`, `make`, ports, web preview) it will simply help you fix them.
+
+**Tips:**
+- In Gemini Code Assist, switch on **Agent** mode so the tutor instructions are loaded. In standard chat you can attach them by typing `@AGENTS.md` in your message.
+- Ask good questions: say what you're trying to do, what you tried, what you expected, and the exact error you got.
+
+---
+
 ## FastAPI Documentation
 You can find FastAPI’s official documentation here: [FastAPI Documentation](https://fastapi.tiangolo.com/). The documentation is well-organized, and many of the topics we’ll cover today, such as building endpoints, using Pydantic for validation are covered in detail. This will be a helpful reference as you complete each exercise.
 

@@ -23,7 +23,11 @@ For this workshop, each of you will work on a dedicated Google Cloud environment
 ---
 
 ## Working with your AI tutor
-This repository configures AI assistants (Gemini Code Assist in Cloud Shell and GitHub Copilot in VS Code) to work as a **tutor** rather than a code generator. The instructions are in [`AGENTS.md`](AGENTS.md), and [`GEMINI.md`](GEMINI.md) loads them for Gemini. The AI will give you hints, ask questions, and quiz you, but it won't write the exercise solutions for you. You learn far more by building it yourself.
+You're welcome to use an AI assistant during the workshop, but as a **tutor** rather than a code generator. It will give you hints, ask questions, and quiz you, but it won't write the exercise solutions for you. You learn far more by building it yourself.
+
+**Using ChatGPT (or another chat AI):** open [`TUTOR_PROMPT.md`](TUTOR_PROMPT.md), copy the primer, and paste it as your first message in a new chat. Start a new chat with the primer at the start of every session.
+
+**Using GitHub Copilot in VS Code:** nothing to do. Copilot loads the tutor instructions from [`AGENTS.md`](AGENTS.md) automatically. [`GEMINI.md`](GEMINI.md) does the same for Gemini Code Assist.
 
 Things you can type in the chat:
 
@@ -37,9 +41,7 @@ Things you can type in the chat:
 
 The AI will also quiz you after you finish a step, and it may offer a quick quiz when a concept seems unclear. For setup problems (`uv`, `make`, ports, web preview) it will simply help you fix them.
 
-**Tips:**
-- In Gemini Code Assist, switch on **Agent** mode so the tutor instructions are loaded. In standard chat you can attach them by typing `@AGENTS.md` in your message.
-- Ask good questions: say what you're trying to do, what you tried, what you expected, and the exact error you got.
+**Tip:** ask good questions. Say what you're trying to do, what you tried, what you expected, and the exact error you got. When using ChatGPT, paste your code and the full error, because it can't see your files.
 
 ---
 
